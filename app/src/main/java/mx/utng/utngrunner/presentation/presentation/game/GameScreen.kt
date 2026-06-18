@@ -1,5 +1,35 @@
 package mx.utng.utngrunner.presentation.presentation.game
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.rotary.onRotaryScrollEvent
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.Text
+import kotlinx.coroutines.delay
+import mx.utng.utngrunner.presentation.domain.model.GamePhase
+
 @Composable
 fun GameScreen(
     viewModel: GameViewModel = viewModel(),
@@ -55,11 +85,29 @@ private fun IdleOverlay(onStart: () -> Unit) {
         .clickable(onClick = onStart),
         contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("UTNG Runner", style = MaterialTheme.typography.title3,
+            Text("UTNG Runner", style = MaterialTheme.typography.titleMedium,
                 color = Color(0xFFF9A825), fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
-            Text("Toca o gira la corona", style = MaterialTheme.typography.body2,
+            Text("Toca o gira la corona", style = MaterialTheme.typography.bodyMedium,
                 color = Color.White.copy(alpha = 0.8f))
+        }
+    }
+}
+
+@Composable
+private fun GameOverOverlay(score: Int, highScore: Int, onRetry: () -> Unit) {
+    Box(Modifier.fillMaxSize().background(Color(0xCC000000))
+        .clickable(onClick = onRetry),
+        contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("GAME OVER", style = MaterialTheme.typography.titleLarge,
+                color = Color.Red, fontWeight = FontWeight.Bold)
+            Text("$score pts", style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            Text("Mejor: $highScore", style = MaterialTheme.typography.labelSmall,
+                color = Color.Gray)
+            Spacer(Modifier.height(12.dp))
+            Text("Toca para reintentar", style = MaterialTheme.typography.labelMedium,
+                color = Color.Yellow)
         }
     }
 }

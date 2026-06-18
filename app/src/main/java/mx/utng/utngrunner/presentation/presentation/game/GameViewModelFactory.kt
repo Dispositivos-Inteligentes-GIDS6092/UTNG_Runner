@@ -1,5 +1,16 @@
 package mx.utng.utngrunner.presentation.presentation.game
 
+import android.content.Context
+import androidx.health.services.client.HealthServices
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import mx.utng.utngrunner.presentation.data.datasource.PreferencesDataSource
+import mx.utng.utngrunner.presentation.data.health.HeartRateDataSource
+import mx.utng.utngrunner.presentation.data.repository.ScoreRepositoryImpl
+import mx.utng.utngrunner.presentation.domain.usecase.GetHighScoreUseCase
+import mx.utng.utngrunner.presentation.domain.usecase.SaveHighScoreUseCase
+
+
 class GameViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
 
     @Suppress("UNCHECKED_CAST")
@@ -17,15 +28,3 @@ class GameViewModelFactory(private val context: Context) : ViewModelProvider.Fac
     }
 }
 
-// En GameActivity.kt — usar la factory
-class GameActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContent {
-            val viewModel: GameViewModel = viewModel(
-                factory = GameViewModelFactory(applicationContext)
-            )
-            WearAppTheme { GameScreen(viewModel = viewModel) }
-        }
-    }
-}

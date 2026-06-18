@@ -1,6 +1,14 @@
 package mx.utng.utngrunner.presentation.presentation.test
 
-import androidx.media3.common.Player
+import mx.utng.utngrunner.presentation.domain.model.GamePhase
+import mx.utng.utngrunner.presentation.domain.model.GameState
+import mx.utng.utngrunner.presentation.domain.model.Obstacle
+import mx.utng.utngrunner.presentation.domain.model.ObstacleType
+import mx.utng.utngrunner.presentation.domain.model.Player
+import mx.utng.utngrunner.presentation.presentation.game.GameEngine
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 class GameEngineTest {
 
@@ -28,10 +36,11 @@ class GameEngineTest {
 
     @Test
     fun `lives decrease on obstacle collision`() {
-        val obstacle = Obstacle(x = Player(y = 160f).x - 5f,
+        val player = Player(y = 160f, isInvincible = false)
+        val obstacle = Obstacle(x = player.x,
             width = 20, height = 35, type = ObstacleType.TAREA)
         val state = GameState(phase = GamePhase.PLAYING,
-            player = Player(y = 160f, isInvincible = false),
+            player = player,
             obstacles = listOf(obstacle), lives = 3)
         val next = GameEngine.update(state, frame = 0)
         assertTrue(next.lives < 3)

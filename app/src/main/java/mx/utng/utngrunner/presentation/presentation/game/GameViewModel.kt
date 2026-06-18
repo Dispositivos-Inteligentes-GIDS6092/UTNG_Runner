@@ -1,5 +1,21 @@
 package mx.utng.utngrunner.presentation.presentation.game
 
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import mx.utng.utngrunner.presentation.data.health.HeartRateDataSource
+import mx.utng.utngrunner.presentation.domain.model.GamePhase
+import mx.utng.utngrunner.presentation.domain.model.GameState
+import mx.utng.utngrunner.presentation.domain.model.Player
+import mx.utng.utngrunner.presentation.domain.usecase.GetHighScoreUseCase
+import mx.utng.utngrunner.presentation.domain.usecase.SaveHighScoreUseCase
+
 class GameViewModel(
     private val getHighScore: GetHighScoreUseCase,
     private val saveHighScore: SaveHighScoreUseCase,
@@ -15,6 +31,7 @@ class GameViewModel(
     init {
         loadHighScore()
         observeHeartRate()
+        heartRateSource.startMonitoring()
     }
 
     fun startGame() {

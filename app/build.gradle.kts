@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.ui.tooling)
     implementation(libs.core.splashscreen)
+    implementation(libs.lifecycle.viewmodel.ktx)
     implementation(libs.media3.common.ktx)
     implementation(libs.play.services.wearable)
     implementation(libs.ui)

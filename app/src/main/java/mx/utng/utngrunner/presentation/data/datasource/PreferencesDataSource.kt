@@ -1,17 +1,28 @@
 package mx.utng.utngrunner.presentation.data.datasource
 
-class PreferencesDataSource(private val context: Context) {
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
-    private val dataStore = context.createDataStore("utng_runner_prefs")
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "utng_runner_prefs")
+
+class PreferencesDataSource(private val context: Context) {
 
     private object Keys {
         val HIGH_SCORE = intPreferencesKey("high_score")
     }
 
     suspend fun getHighScore(): Int =
-        dataStore.data.map { it[Keys.HIGH_SCORE] ?: 0 }.first()
+        context.dataStore.data.map { it[Keys.HIGH_SCORE] ?: 0 }.first()
 
     suspend fun saveHighScore(score: Int) {
-        dataStore.edit { prefs -> prefs[Keys.HIGH_SCORE] = score }
+        context.dataStore.edit { prefs ->
+            prefs[Keys.HIGH_SCORE] = score
+        }
     }
 }

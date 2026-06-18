@@ -1,6 +1,7 @@
 package mx.utng.utngrunner.presentation.data.repository
 
 import mx.utng.utngrunner.presentation.data.datasource.PreferencesDataSource
+import mx.utng.utngrunner.presentation.domain.repository.ScoreRepository
 
 /** Implementación concreta — la capa de datos implementa la interfaz del dominio */
 class ScoreRepositoryImpl(

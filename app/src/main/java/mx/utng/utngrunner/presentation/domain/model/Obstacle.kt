@@ -13,6 +13,3 @@ enum class ObstacleType(val label: String, val w: Int, val h: Int) {
     BUG("BUG", 22, 22),
     REPO("REPO", 30, 18)
 }
-
-data class Coin(val x: Float, val y: Float, val phase: Float = 0f,
-                val collected: Boolean = false)

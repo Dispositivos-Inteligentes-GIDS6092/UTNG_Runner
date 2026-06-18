@@ -11,9 +11,10 @@ data class Player(
     val invincibleFrames: Int = 0
 ) {
     companion object {
-        const val FLOOR_Y = 160f
-        const val JUMP_VELOCITY = -12f
-        const val GRAVITY = 0.6f
+        // Subimos el suelo a 100f (antes era 160f) para que esté en el centro vertical de una pantalla virtual de 200
+        const val FLOOR_Y = 100f 
+        const val JUMP_VELOCITY = -11f
+        const val GRAVITY = 0.55f
         const val SLIDE_DURATION = 30
         const val INVINCIBLE_FRAMES = 80
     }
